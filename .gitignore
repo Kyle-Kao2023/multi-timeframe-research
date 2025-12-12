@@ -1,0 +1,91 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Node.js / Frontend
+node_modules/
+.next/
+out/
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Environment variables - CRITICAL: Never commit these!
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+
+# API Keys and Secrets
+*_SECRET*
+*_KEY
+*_TOKEN
+*.pem
+*.key
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Data files (可選)
+data/*.csv
+data/*.json
+*.db
+*.sqlite
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Build artifacts
+*.whl
+
+# Backup and temporary directories
+*_backup/
+frontend_backup/
+referennce/
+external_repos/
+video/
+gpt_dialog/
+
+# External projects (如需保留請移除下面這行)
+freqtrade/
+embedding-atlas/
+Kronos/
+Northstar/
+QuantAgent/
+Skill_Seekers/
+Prompt.rules/
+
+# Output and data
+output/
+data/*.csv
+data/*.json

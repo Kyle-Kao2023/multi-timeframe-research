@@ -1,0 +1,40 @@
+# GraphRAG Schema for Trading Episodes
+
+entities:
+  - name: Episode
+    description: A single trading decision cycle.
+    properties:
+      - name: id
+        type: string
+      - name: timestamp
+        type: string
+      - name: outcome
+        type: string # Win/Loss/BreakEven
+      - name: pnl
+        type: float
+
+  - name: SetupType
+    description: The type of trading setup (e.g., Breakout, Reversal).
+    properties:
+      - name: name
+        type: string
+
+  - name: MarketCondition
+    description: The state of the market (e.g., Bullish Trend, High Volatility).
+    properties:
+      - name: description
+        type: string
+
+relationships:
+  - name: HAS_SETUP
+    source: Episode
+    target: SetupType
+  
+  - name: OCCURRED_IN
+    source: Episode
+    target: MarketCondition
+
+  - name: SIMILAR_TO
+    source: Episode
+    target: Episode
+    description: Episodes with similar feature vectors.
