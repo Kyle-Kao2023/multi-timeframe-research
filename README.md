@@ -1,210 +1,214 @@
-# 🤖 AI Trading MVP - AgentFlow Edition
+# 🤖 AI Trading MVP - AgentFlow Edition Backend
 
-> An AI-powered trading system with advanced chart analysis and agentflow-based decision making
+> Implementation-ready backend skeleton for an AI-powered trading system
 
-## 🎯 專案概述
+## 📖 Overview
 
-這是一個基於 AgentFlow 架構的 AI 交易系統 MVP，結合了：
-- ✅ **實時 K線圖表** - 高仿 TradingView 的專業圖表
-- ✅ **多時間框架分析** - 1m, 5m, 15m, 1h, 4H, 1D
-- ✅ **自定義技術指標** - Vegas Ribbon, Pivots, 以及更多
-- ✅ **AI 決策引擎** - Kronos 引擎提供智能交易建議
-- ✅ **實時數據源** - 整合 Binance WebSocket 和 REST API
+This is the **backend skeleton** for an AI Trading MVP that behaves like a human trader. It integrates:
 
-## 🚀 快速開始
+- **Perception Layer**: Chart vision parsing, multi-timeframe OHLCV, orderflow analysis, Kronos time-series prediction
+- **Reasoning Layer (AgentFlow)**: LLM-based agent with tool calling for market analysis and trade proposals
+- **Execution Layer**: Dry-run trade simulator with slippage, fees, and liquidation modeling
+- **GraphRAG Memory**: Episode storage for long-term learning and pattern recognition
+- **RL Layer**: Reward signal generation and policy hints injection
 
-### 前置需求
+## 🎯 Current Status
 
-- Python 3.10+ (推薦 3.12)
-- Node.js 18+ (推薦 24+)
-- npm 9+
+**This is a SKELETON** - Core structure is complete with stub implementations. Ready for:
+- Opening in Cursor/VS Code
+- Implementing business logic
+- Adding real integrations (LLM, market data, Neo4j, etc.)
 
-### 安裝步驟
+## 🚀 Quick Start
 
-#### 1. 克隆專案
+### Prerequisites
 
-```bash
-git clone <repository-url>
-cd mvp
-```
+- Python 3.11+
+- PostgreSQL (for canonical storage)
+- Redis (optional - for job state)
+- Neo4j (optional - for GraphRAG)
 
-#### 2. 設置 Python 環境
+**Windows Users:** The Makefile uses Unix commands (`find`, `read`, etc.). Either:
+- Install [Git Bash](https://git-scm.com/downloads) and run `make` commands there
+- Install [WSL2](https://docs.microsoft.com/en-us/windows/wsl/install) for full Linux compatibility
+- Run commands directly: `poetry run <command>` (see Makefile for mappings)
 
-```bash
-# 創建虛擬環境
-python -m venv .venv
+### Installation
 
-# 啟動虛擬環境
-# Windows PowerShell:
-.\.venv\Scripts\Activate.ps1
-
-# Linux/Mac:
-source .venv/bin/activate
-
-# 安裝依賴
-pip install -r requirements.txt
-```
-
-#### 3. 設置前端
+#### 1. Clone and Navigate
 
 ```bash
-cd frontend
-npm install
+cd trading-mvp
 ```
 
-#### 4. 啟動應用
+#### 2. Install Dependencies
 
-**Terminal 1 - Backend:**
+Using Poetry (recommended):
 ```bash
-python main.py
+make dev-install
+# or
+poetry install --with dev --extras all
 ```
 
-**Terminal 2 - Frontend:**
+Using pip:
 ```bash
-cd frontend
-npm run dev
+pip install -e ".[dev,all]"
 ```
 
-訪問 `http://localhost:3000`
+#### 3. Configure Environment
 
-## 📂 專案結構
-
-```
-mvp/
-├── frontend/              # Next.js 前端應用
-│   ├── app/              # 頁面路由
-│   ├── components/       # React 組件
-│   │   ├── trading/     # 交易相關組件
-│   │   │   └── KLineChart/  # K線圖表組件 ⭐
-│   │   └── ui/          # UI 組件庫 (Shadcn)
-│   └── lib/             # 工具函數和數據源
-├── src/                  # Python Backend
-│   ├── agentflow_adapter/  # Agent流程適配
-│   ├── env/             # 交易環境
-│   ├── kronos/          # AI 決策引擎
-│   ├── orderflow/       # 訂單流分析
-│   └── vision/          # 視覺分析
-└── main.py              # Backend 入口
-```
-
-## 🎨 主要功能
-
-### 📊 實時圖表系統
-
-- **TradingView 風格界面** - 專業深色主題
-- **多交易對支持** - BTC, ETH, BNB, SOL 等
-- **實時數據更新** - WebSocket 連接
-- **歷史數據載入** - 500+ 根 K線
-- **自定義指標** - 可擴展的指標系統
-
-### 🤖 AI 決策系統
-
-- **Kronos 引擎** - 深度學習決策模型
-- **多時間框架分析** - HTF + LTF 綜合判斷
-- **訂單流分析** - 市場微觀結構分析
-- **風險管理** - 智能止損和倉位管理
-
-## 🔧 技術棧
-
-### Frontend
-- Next.js 16
-- React 19
-- TypeScript
-- Tailwind CSS
-- Shadcn UI
-- KLineCharts 9.8.12
-
-### Backend
-- Python 3.12
-- FastAPI
-- PyTorch (Kronos 引擎)
-- Pandas, NumPy
-- OpenCV (視覺分析)
-
-### 數據源
-- Binance API (REST + WebSocket)
-- 自定義 Datafeed 適配器
-
-## 📚 文檔
-
-- [專案遷移指南](./PROJECT_MIGRATION_GUIDE.md)
-- [KLineChart 修復報告](./klinechart_fix_walkthrough.md)
-- [UI/UX 規範](./UI_UX_SPECIFICATION_STRICT.md)
-
-## 🐛 故障排除
-
-### K線圖不顯示數據
-
-1. 檢查瀏覽器 Console (F12)
-2. 確認看到 "Loaded XXX historical candles" 日誌
-3. 訪問 `http://localhost:3000/test-datafeed.html` 測試 API 連接
-4. 檢查防火牆是否阻擋 Binance API
-
-### Python 依賴安裝失敗
-
-**TA-Lib**:
-```bash
-# Windows: 下載 wheel from https://www.lfd.uci.edu/~gohlke/pythonlibs/#ta-lib
-pip install TA_Lib-0.4.XX-cpXX-cpXX-win_amd64.whl
-```
-
-**PyTorch**:
-```bash
-# CPU 版本
-pip install torch torchvision torchaudio
-
-# GPU 版本 (CUDA)
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
-```
-
-## 🔐 環境配置
-
-**重要：首次使用請先配置環境變數！**
-
-1. 複製範例文件：
 ```bash
 cp .env.example .env
+# Edit .env with your database URLs and API keys
 ```
 
-2. 編輯 `.env` 文件，填入您的 API Keys：
+#### 4. Initialize Database
+
 ```bash
-# GitHub Token (用於程式碼分析)
-GITHUB_TOKEN=your_github_token_here
-
-# Binance API (如需實盤交易)
-BINANCE_API_KEY=your_api_key
-BINANCE_SECRET_KEY=your_secret_key
-
-# 環境
-NODE_ENV=development
+make db-init
+# or
+poetry run python -c "import asyncio; from src.db.session import init_db; asyncio.run(init_db())"
 ```
 
-**安全提醒**：
-- ⚠️ 絕對不要將 `.env` 文件提交到 Git
-- ⚠️ 已包含在 `.gitignore` 中
-- ✅ 只提交 `.env.example` 範例文件
+#### 5. Run Server
 
-## 📈 路線圖
+```bash
+make run
+# or
+poetry run python -m src.main
+```
 
-- [x] K線圖表基礎功能
-- [x] 實時數據訂閱
-- [x] 歷史數據載入
-- [x] 基礎技術指標
-- [ ] Order Blocks (OB) 檢測
-- [ ] Fair Value Gaps (FVG) 標記
-- [ ] 多時間框架視圖
-- [ ] 交易執行引擎
-- [ ] 回測系統
-- [ ] 績效分析面板
+Visit `http://localhost:8000` for API docs at `http://localhost:8000/docs`
 
-## 🤝 貢獻
+## 📂 Project Structure
 
-歡迎提交 Issue 和 Pull Request！
+```
+trading-mvp/
+├── src/
+│   ├── api/              # FastAPI routers (perception, agent, execution, memory, rl, config)
+│   ├── models/           # Pydantic domain models + SQLAlchemy ORM
+│   ├── orchestrator/     # Episode orchestration logic
+│   ├── adapters/         # Interface stubs (market data, vision, Kronos, LLM, GraphRAG, etc.)
+│   ├── services/         # Business logic layer
+│   ├── db/               # Database session management + Alembic migrations
+│   ├── config/           # Settings + logging
+│   ├── utils/            # Trace ID, error classes
+│   └── main.py           # FastAPI app entry point
+├── tests/                # Pytest tests
+├── pyproject.toml        # Poetry dependencies
+├── Makefile              # Dev commands
+├── alembic.ini           # Alembic config
+└── .env.example          # Environment variables template
+```
 
-## 📝 版本
+## ✨ Key Features
 
-**當前版本**: 0.1.0  
-**最後更新**: 2025-11-28
+### 📊 API Endpoints
+
+- **Perception**: `/perception/vision/parse_chart`, `/perception/market_state/build`
+- **Agent**: `/agent/propose_trades`
+- **Execution**: `/execution/dryrun/execute`
+- **Memory**: `/memory/store_episode`, `/memory/query_similar`
+- **RL**: `/rl/evaluate_episode`, `/rl/policy_hints`
+- **Config**: `/config/risk`, `/config/agent_modes`, `/config/tools`
+- **Replay**: `/replay/episode`
+
+### 🏗️ Architecture Highlights
+
+- **Async-first**: SQLAlchemy 2.0 async, FastAPI async
+- **Typed everywhere**: Pydantic v2 for validation + serialization
+- **Structured logging**: JSON logs with trace_id propagation (OpenTelemetry-ready)
+- **Adapter pattern**: Clean interfaces for all external dependencies
+- **Episode orchestration**: Atomic workflow with retry/compensation logic
+- **Stub implementations**: Deterministic dummy data for rapid development
+
+## 🔧 Tech Stack
+
+- **Python 3.11+**
+- **FastAPI** (async HTTP framework)
+- **Pydantic v2** (data validation)
+- **SQLAlchemy 2.0** (async ORM)
+- **Alembic** (migrations)
+- **PostgreSQL** (canonical store)
+- **Redis** (optional - job state)
+- **Neo4j** (optional - GraphRAG)
+
+## 🧪 Testing
+
+Run tests:
+```bash
+make test
+# or
+poetry run pytest
+```
+
+With coverage:
+```bash
+make test-cov
+# or
+poetry run pytest --cov=src --cov-report=html
+```
+
+## 📝 Development Commands
+
+```bash
+make help              # Show all commands
+make install           # Install dependencies
+make dev-install       # Install with dev dependencies
+make run               # Start development server
+make test              # Run tests
+make db-init           # Initialize database
+make migrate           # Run migrations
+make migrate-create    # Create new migration
+make format            # Format code (black + ruff)
+make lint              # Run linters
+make clean             # Clean temporary files
+```
+
+## 🚧 Next Steps (Implementation TODOs)
+
+### High Priority
+1. **Database Persistence**: Implement actual DB writes in services (currently stubs)
+2. **Real Market Data**: Replace `StubMarketDataProvider` with Binance/exchange integration
+3. **LLM Integration**: Replace `StubAgentFlowClient` with OpenAI/Anthropic client
+4. **Vision Model**: Implement real chart parsing (YOLO/OpenCV)
+5. **Kronos Model**: Integrate time-series prediction model
+
+### Medium Priority
+6. **GraphRAG Memory**: Integrate Neo4j for episode graph storage
+7. **Redis Job Queue**: Wire up actual background workers for async jobs
+8. **Policy Hints Logic**: Implement RL reward calculation and hint generation
+9. **Dry-run Simulator**: Enhance with realistic slippage/fee models
+10. **Authentication**: Add user auth and multi-tenancy
+
+### Low Priority
+11. **Monitoring**: Add Prometheus metrics
+12. **Caching**: Implement Redis caching layer
+13. **Rate Limiting**: Add API rate limiting
+14. **Documentation**: Generate API docs with examples
+
+## 🐛 Troubleshooting
+
+### Database Connection Issues
+- Ensure PostgreSQL is running: `pg_isready`
+- Check DATABASE_URL in `.env`
+- For local dev, use: `postgresql+asyncpg://postgres:postgres@localhost:5432/trading_mvp`
+
+### Import Errors
+- Ensure you're in the project root when running commands
+- Activate virtual environment: `poetry shell`
+- Reinstall if needed: `poetry install`
+
+### Tests Failing
+- Tests use in-memory SQLite, no Postgres needed
+- Check pytest output for specific failures
+- Run with `-v` for verbose output: `pytest -v`
+
+## 📚 Documentation
+
+- See [.cursor/rules/backend_arch_prompt_spec.md](/.cursor/rules/backend_arch_prompt_spec.md) for full architecture spec
+- API docs available at `http://localhost:8000/docs` when server is running
+- Each module has inline docstrings explaining purpose and usage
 
 ## 📄 License
 
@@ -212,4 +216,4 @@ MIT License
 
 ---
 
-**Made with ❤️ by Antigravity AI Team**
+**Backend skeleton generated for AI Trading MVP**
