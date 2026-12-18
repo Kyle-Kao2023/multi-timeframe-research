@@ -1,4 +1,4 @@
-# Multi-timeframe trading research
+# Multi-Timeframe Research
 
 This prototype follows a trade from market observation through a proposed order, a simulated fill and an episode record. The research question is how to preserve enough context to review a decision after the trade.
 
